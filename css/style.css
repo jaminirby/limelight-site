@@ -1,0 +1,373 @@
+
+/* Base Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Typography */
+body {
+  font-family: 'Arial', sans-serif;
+  line-height: 1.6;
+  background-color: #f9f9f9;
+  color: #333;
+  padding-top: 70px; /* to avoid content being hidden under fixed nav */
+}
+
+/* Container Utility */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Responsive Navbar Styles */
+.site-header {
+  background-color: #000;
+  color: #fff;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 999;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px 0;
+}
+
+.logo {
+  height: 50px;
+}
+
+.nav-toggle {
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: white;
+  cursor: pointer;
+  display: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: limegreen;
+}
+
+.nav-links.active {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: block;
+  }
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+
+/* Centered Login Box */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 70px); /* offset for nav height */
+  background-color: #f2f2f2;
+}
+
+.login-box {
+  background: white;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #2ecc71;
+}
+
+.login-box input[type="text"],
+.login-box input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.login-box input[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background-color: #2ecc71;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.login-box input[type="submit"]:hover {
+  background-color: #27ae60;
+}
+
+/* Refined Login Box Matching Image */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 70px);
+  background-color: #ffffff;
+  position: relative;
+}
+
+.login-box {
+  background-color: #b2d131;
+  padding: 60px 20px 20px;
+  border-radius: 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  position: relative;
+  width: 350px;
+}
+
+.login-box-inner {
+  background: white;
+  padding: 30px 25px;
+  border-radius: 0;
+}
+
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #444;
+  font-size: 1.3rem;
+}
+
+.login-box input[type="text"],
+.login-box input[type="password"] {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  border: none;
+  background: #eee;
+  font-size: 1rem;
+  border-radius: 2px;
+}
+
+.login-box input[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  background-color: #043b1d;
+  color: white;
+  border: none;
+  border-radius: 2px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.login-box input[type="submit"]:hover {
+  background-color: #094620;
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+.login-footer b {
+  color: #094620;
+}
+
+.login-box img.mascot {
+  position: absolute;
+  top: -50px;
+  left: -40px;
+  height: 80px;
+}
+
+/* Reset and force full fixed header background */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  width: 100vw;
+  background-color: #b2d131;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: none;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+/* Inner content scales independently */
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 20px;
+  transform-origin: top center;
+  transition: transform 0.3s ease;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Shrink effect on scroll */
+.site-header.shrink .header-container {
+  transform: scale(0.8);
+}
+
+/* Keep body clear of header */
+body {
+  padding-top: 90px;
+  margin: 0;
+}
+
+/* Strip fixes */
+.site-header {
+  border-bottom: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body {
+  margin: 0 !important;
+  background-color: #f9f9f9;
+}
+
+/* Eliminate white strip under nav bar */
+.site-header {
+  height: 70px;
+  line-height: 70px;
+  background-color: #b2d131;
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.header-container {
+  height: 70px;
+  overflow: hidden;
+}
+
+.nav-links a {
+  line-height: 70px;
+}
+
+body {
+  background-color: #f9f9f9;
+  margin: 0;
+  padding: 0;
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  background-color: #b2d131;
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  transition: height 0.3s ease;
+}
+
+.site-header .header-container {
+  width: 100%;
+  max-width: 1400px;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transform-origin: top center;
+  transition: transform 0.3s ease;
+  height: 70px;
+}
+
+.site-header.shrink {
+  height: 56px;
+}
+
+.site-header.shrink .header-container {
+  transform: scale(0.8);
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.social-icons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-left: 20px;
+}
+
+.social-icons img {
+  height: 24px;
+  width: 24px;
+}
+
+.logo {
+  padding: 10px 30px 10px 30px;
+  height: 50px;
+}
+
+.nav-links a:hover {
+  color: #094620;
+}
+
+/* Ensure login form doesn't get cut off by fixed navbar */
+.login-container {
+  margin-top: 100px;
+}
+
+/* Position and size update for mascot on login */
+.login-box img.mascot {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  height: 120px;
+}
+
+/* Adjust mascot position to the right by 20px */
+.login-box img.mascot {
+  position: absolute;
+  top: -40px;
+  left: 20px;
+  height: 120px;
+}

@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Limelight Sign & Graphics</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-container">
+    <img src="assets/logo.png" alt="Limelight Logo" class="logo" />
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      ☰
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="vehicle-estimator.html">Estimator</a>
+      <a href="login.html" target="_blank">Login</a>
+    </nav>
+    <div class="social-icons">
+      <a href="https://facebook.com" target="_blank"><img src="assets/FacebookIcon.png" alt="Facebook" /></a>
+      <a href="https://instagram.com" target="_blank"><img src="assets/InstagramIcon.png" alt="Instagram" /></a>
+      <a href="https://linkedin.com" target="_blank"><img src="assets/LinkedInIcon.png" alt="LinkedIn" /></a>
+      <a href="https://youtube.com" target="_blank"><img src="assets/YoutubeIcon.png" alt="YouTube" /></a>
+    </div>
+  </div>
+</header>
+
+  <div class="container">
+    <h1>Vehicle Wrap Estimator</h1>
+    
+<form id="estimatorForm" action="https://formspree.io/f/moqgzjpb" method="POST" enctype="multipart/form-data">
+  <input type="hidden" name="_subject" value="New Vehicle Wrap Estimate Request">
+  <label for="make">Vehicle Make:</label>
+  <input type="text" id="make" name="make" required />
+
+  <label for="model">Vehicle Model:</label>
+  <input type="text" id="model" name="model" required />
+
+  <label for="year">Vehicle Year:</label>
+  <input type="number" id="year" name="year" required min="1980" max="2025" />
+
+  <label for="type">Vehicle Type:</label>
+  <select id="type" name="type" required>
+    <option value="car">Car</option>
+    <option value="suv">SUV</option>
+    <option value="truck">Truck</option>
+    <option value="van">Van</option>
+  </select>
+
+  <label for="coverage">Wrap Coverage:</label>
+  <select id="coverage" name="coverage" required>
+    <option value="partial">Partial Wrap</option>
+    <option value="half">Half Wrap</option>
+    <option value="full">Full Wrap</option>
+  </select>
+
+  <label for="photos">Upload Vehicle Photos:</label>
+  <input type="file" id="photos" name="photos" accept="image/*" multiple />
+
+  <button type="submit">Submit Quote Request</button>
+</form>
+<div class="result" id="result">You’ll receive a confirmation after submission.</div>
+ id="result"></div>
+  </div>
+
+  <script>
+    function estimatePrice() {
+      const type = document.getElementById("type").value;
+      const coverage = document.getElementById("coverage").value;
+
+      let basePrice = 0;
+      switch (type) {
+        case "car": basePrice = 1500; break;
+        case "suv": basePrice = 1800; break;
+        case "truck": basePrice = 2000; break;
+        case "van": basePrice = 2200; break;
+      }
+
+      let multiplier = 1;
+      switch (coverage) {
+        case "partial": multiplier = 0.5; break;
+        case "half": multiplier = 0.75; break;
+        case "full": multiplier = 1; break;
+      }
+
+      const finalPrice = basePrice * multiplier;
+      document.getElementById("result").innerText = "Estimated Quote: $" + finalPrice.toFixed(2);
+    }
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>

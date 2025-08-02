@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reset Password - Limelight Sign & Graphics</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  
+</head>
+<body>
+  <div class="reset-container">
+    <h2>Reset Password</h2>
+    <input type="text" id="reset-username" placeholder="Enter your username" />
+    <input type="password" id="new-password" placeholder="Enter new password" />
+    <button onclick="resetPassword()">Reset</button>
+  </div>
+
+  <script>
+    function resetPassword() {
+      const username = document.getElementById('reset-username').value;
+      const newPassword = document.getElementById('new-password').value;
+      if (localStorage.getItem('user_' + username)) {
+        localStorage.setItem('user_' + username, newPassword);
+        alert('Password reset successful!');
+        window.location.href = 'login.html';
+      } else {
+        alert('User not found.');
+      }
+    }
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>

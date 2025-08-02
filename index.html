@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Limelight Sign & Graphics</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  
+  
+<header class="site-header">
+  <div class="container header-container">
+    <img src="assets/logo.png" alt="Limelight Logo" class="logo" />
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      ☰
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="vehicle-estimator.html">Estimator</a>
+      <a href="login.html" target="_blank">Login</a>
+    </nav>
+    <div class="social-icons">
+      <a href="https://facebook.com" target="_blank"><img src="assets/FacebookIcon.png" alt="Facebook" /></a>
+      <a href="https://instagram.com" target="_blank"><img src="assets/InstagramIcon.png" alt="Instagram" /></a>
+      <a href="https://linkedin.com" target="_blank"><img src="assets/LinkedInIcon.png" alt="LinkedIn" /></a>
+      <a href="https://youtube.com" target="_blank"><img src="assets/YoutubeIcon.png" alt="YouTube" /></a>
+    </div>
+  </div>
+</header>
+
+
+ <div class="hero">
+  <video autoplay muted loop playsinline class="hero-video">
+    <source src="assets/hero-video.mp4" type="video/mp4">
+  </video>
+  <div class="video-overlay"></div> <!-- Add this line -->
+  <div class="hero-content">
+    <h1>Welcome to Limelight Signs & Graphics</h1>
+    <p>Squeeze More Out Of Your Branding.</p>
+    <img src="assets/mascot.png" alt="Limelight Mascot" />
+  </div>
+</div>
+
+
+
+  
+  <div class="section services" id="services">
+  
+  <div class="services-grid">
+    
+    <div class="service-box">
+      <img src="assets/commercial.jpg" alt="Commercial Vehicle Wraps">
+      <h3>Commercial Vehicle Wraps</h3>
+      <p>High-quality wraps that get your brand noticed on the road.</p>
+    </div>
+
+    <div class="service-box">
+      <img src="assets/fleet.jpg" alt="Fleet Graphics">
+      <h3>Fleet Graphics</h3>
+      <p>Consistent and professional branding for your entire vehicle fleet.</p>
+    </div>
+
+    <div class="service-box">
+      <img src="assets/decals.jpg" alt="Vinyl Decals & Lettering">
+      <h3>Vinyl Decals & Lettering</h3>
+      <p>Custom cut vinyl for logos, names, and business signage.</p>
+    </div>
+
+    <div class="service-box">
+      <img src="assets/storefront.jpg" alt="Storefront Signage">
+      <h3>Storefront Signage</h3>
+      <p>Make your storefront stand out with bold signage and window graphics.</p>
+    </div>
+
+  </div>
+</div>
+
+
+  <div class="section about" id="about">
+    <h2>About Us</h2>
+    <p>At Limelight, we specialize in creating eye-catching, durable vehicle wraps that put your business in the spotlight. Whether you're wrapping a single van or an entire fleet, we ensure quality and precision every step of the way.</p>
+    <img src="assets/mascot.png" alt="Limelight Mascot" style="float:left; height:80px; margin-right:1rem;" />
+  </div>
+
+  <div class="section contact" id="contact">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <textarea name="message" rows="5" placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    
+<!-- Leaflet CSS and JS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<div id="map" style="height: 300px;"></div>
+
+<script>
+  var map = L.map('map').setView([30.46893, -84.35126], 16); // Approximate coordinates for the address
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  L.marker([30.46893, -84.35126]).addTo(map)
+    .bindPopup('Limelight Sign & Graphics<br>3630 Peddie Dr. STE 300<br>Tallahassee, FL 32303')
+    .openPopup();
+</script>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Limelight Signs & Graphics</p>
+    <img src="assets/mascot.png" alt="Limelight Mascot" style="height:50px;" />
+  
+    <div class="footer-sitemap">
+      <p><strong>Site Map:</strong></p>
+      <a href="index.html" class="clean-link">Home</a> |
+      <a href="#services" class="clean-link">Services</a> |
+      <a href="#about" class="clean-link">About</a> |
+      <a href="#contact" class="clean-link">Contact</a> |
+      <a href="login.html" class="clean-link">Login</a> |
+      <a href="register.html" class="clean-link">Register</a> |
+      <a href="reset.html" class="clean-link">Reset Password</a>
+    </div>
+
+    <div class="social-icons">
+       <div class="social-icons">
+      <a href="https://facebook.com" target="_blank"><img src="assets/facebookicon.png" alt="Facebook" style="width:24px; height:24px;" />
+</a></a>
+      <a href="https://instagram.com" target="_blank"><img src="assets/instagramicon.png" alt="Facebook" style="width:24px; height:24px;" />
+</a></a>
+      <a href="https://linkedin.com" target="_blank"><img src="assets/linkedinicon.png" alt="Facebook" style="width:24px; height:24px;" />
+</a></a>
+<a href="https://youtube.com" target="_blank"><img src="assets/youtubeicon.png" alt="Facebook" style="width:24px; height:24px;" />
+</a></a>
+    </div>
+
+  </footer>
+
+  <script>
+    // Simple JS to alert form submission
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you for contacting Limelight Sign & Graphics! We'll be in touch soon.');
+    });
+  </script>
+
+  <script>
+    window.addEventListener('scroll', function() {
+      var header = document.querySelector('header');
+      var logo = document.querySelector('.logo');
+      if (window.scrollY > 50) {
+        header.classList.add('shrink');
+        logo.classList.add('shrink-logo');
+      } else {
+        header.classList.remove('shrink');
+        logo.classList.remove('shrink-logo');
+      }
+    });
+  </script>
+
+
+  <script>
+    // Replace login with logout if logged in
+    document.addEventListener('DOMContentLoaded', function () {
+      const isLoggedIn = localStorage.getItem('loggedIn') === 'true';
+      const loginDiv = document.querySelector('.login');
+      if (isLoggedIn) {
+        loginDiv.innerHTML = '<a href="#" onclick="logout()">Logout</a>';
+      }
+    });
+
+    function logout() {
+      localStorage.removeItem('loggedIn');
+      localStorage.removeItem('username');
+      window.location.reload();
+    }
+  </script>
+
+  <script>
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Animate service items on scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in');
+        }
+      });
+    }, {
+      threshold: 0.3
+    });
+
+    document.querySelectorAll('.service-item').forEach(item => {
+      item.classList.add('hidden');
+      observer.observe(item);
+    });
+  </script>
+<!-- ChatGPT Chat Widget -->
+
+
+<script>
+  const input = document.getElementById("user-input");
+  const messages = document.getElementById("messages");
+
+  input.addEventListener("keypress", function (e) {
+    if (e.key === "Enter" && input.value.trim() !== "") {
+      const text = input.value;
+      input.value = "";
+      messages.innerHTML += `<div><strong>You:</strong> ${text}</div>`;
+
+      fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text })
+      })
+      .then(res => res.json())
+      .then(data => {
+        messages.innerHTML += `<div><strong>Bot:</strong> ${data.reply}</div>`;
+      });
+    }
+  });
+</script>
+
+
+<!-- Enhanced Floating Chat Widget -->
+<div id="chat-toggle" onclick="toggleChat()" style="display:none;">💬</div>
+
+<div id="chat-widget" class="hidden">
+  <div id="chat-header">
+    <img src="assets/mascot.png" alt="Mascot" class="chat-avatar" />
+    <span>Chat with Limelight</span>
+    <button onclick="toggleChat()" class="close-btn">×</button>
+  </div>
+  <div id="chat-body">
+    <div class="chat-message bot">
+      <img src="assets/mascot.png" class="chat-avatar" />
+      <div>Hi! How can we help you?</div>
+    </div>
+  </div>
+  <input type="text" id="chat-input" placeholder="Type your message..." />
+</div>
+
+<script>
+  function toggleChat() {
+    document.getElementById("chat-widget").classList.toggle("hidden");
+  }
+
+  const input = document.getElementById("chat-input");
+  const body = document.getElementById("chat-body");
+
+  if (input) {
+    input.addEventListener("keypress", function (e) {
+      if (e.key === "Enter" && input.value.trim() !== "") {
+        const msg = input.value.trim();
+        input.value = "";
+
+        const userMsg = document.createElement("div");
+        userMsg.className = "chat-message user";
+        userMsg.innerHTML = `<div>${msg}</div>`;
+        body.appendChild(userMsg);
+
+        const botReply = document.createElement("div");
+        botReply.className = "chat-message bot";
+        botReply.innerHTML = `<img src='assets/mascot.png' class='chat-avatar' /><div>Thanks for reaching out! We'll respond shortly.</div>`;
+        setTimeout(() => body.appendChild(botReply), 500);
+      }
+    });
+  }
+</script>
+
+
+
+
+
+<script>
+  // Toggle chatbot
+  function toggleChat() {
+    const chatWidget = document.getElementById("chat-widget");
+    chatWidget.classList.toggle("hidden");
+  }
+
+  // Scroll trigger to show chat bubble
+  window.addEventListener("scroll", () => {
+    const toggle = document.getElementById("chat-toggle");
+    if (window.scrollY > 100) {
+      toggle.style.display = "block";
+    } else {
+      toggle.style.display = "none";
+      document.getElementById("chat-widget").classList.add("hidden");
+    }
+  });
+
+  // Handle message input
+  document.addEventListener("DOMContentLoaded", function () {
+    const input = document.getElementById("chat-input");
+    const body = document.getElementById("chat-body");
+
+    if (input) {
+      input.addEventListener("keypress", function (e) {
+        if (e.key === "Enter" && input.value.trim() !== "") {
+          const msg = input.value.trim();
+          input.value = "";
+
+          const userMsg = document.createElement("div");
+          userMsg.className = "chat-message user";
+          userMsg.innerHTML = `<div>${msg}</div>`;
+          body.appendChild(userMsg);
+
+          const botReply = document.createElement("div");
+          botReply.className = "chat-message bot";
+          botReply.innerHTML = `<img src='assets/mascot.png' class='chat-avatar' /><div>Thanks for reaching out! We'll respond shortly.</div>`;
+          setTimeout(() => body.appendChild(botReply), 500);
+        }
+      });
+    }
+  });
+</script>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
