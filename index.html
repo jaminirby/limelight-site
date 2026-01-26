@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="stylesheet" href="css/style.css" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Limelight Sign & Graphics</title>
@@ -9,30 +8,29 @@
 </head>
 <body>
   
+  <!-- Customer Login Section -->
+  <div class="customer-login-section">
+    <div class="login-container">
+      <button onclick="showLoginModal()" class="login-button">Customer Login</button>
+      <span>Access your portal to view projects and pay invoices.</span>
+    </div>
+  </div>
   
-<header class="site-header">
-  <div class="container header-container">
+  <header class="scroll-header">
     <img src="assets/logo.png" alt="Limelight Logo" class="logo" />
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-      ☰
-    </button>
-    <nav class="nav-links" id="navLinks">
-      <a href="index.html">Home</a>
+    <nav>
       <a href="#services">Services</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <a href="vehicle-estimator.html">Estimator</a>
-      <a href="login.html" target="_blank">Login</a>
     </nav>
     <div class="social-icons">
-      <a href="https://facebook.com" target="_blank"><img src="assets/FacebookIcon.png" alt="Facebook" /></a>
-      <a href="https://instagram.com" target="_blank"><img src="assets/InstagramIcon.png" alt="Instagram" /></a>
-      <a href="https://linkedin.com" target="_blank"><img src="assets/LinkedInIcon.png" alt="LinkedIn" /></a>
-      <a href="https://youtube.com" target="_blank"><img src="assets/YoutubeIcon.png" alt="YouTube" /></a>
+      <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="assets/facebookicon.png" alt="Facebook" style="width:24px; height:24px;" /></a>
+      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="assets/instagramicon.png" alt="Instagram" style="width:24px; height:24px;" /></a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"><img src="assets/linkedinicon.png" alt="LinkedIn" style="width:24px; height:24px;" /></a>
+      <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><img src="assets/youtubeicon.png" alt="YouTube" style="width:24px; height:24px;" /></a>
     </div>
-  </div>
-</header>
 
+  </header>
 
  <div class="hero">
   <video autoplay muted loop playsinline class="hero-video">
@@ -84,12 +82,14 @@
   <div class="section about" id="about">
     <h2>About Us</h2>
     <p>At Limelight, we specialize in creating eye-catching, durable vehicle wraps that put your business in the spotlight. Whether you're wrapping a single van or an entire fleet, we ensure quality and precision every step of the way.</p>
-    <img src="assets/mascot.png" alt="Limelight Mascot" style="float:left; height:80px; margin-right:1rem;" />
   </div>
 
   <div class="section contact" id="contact">
-    <h2>Contact Us</h2>
     <form id="contactForm">
+      <div style="display: flex; align-items: center;">
+        <img src="assets/mascot.png" alt="Limelight Mascot" style="height:80px; margin-right:1rem;" />
+        <h2>Contact Us</h2>
+      </div>
       <input type="text" name="name" placeholder="Your Name" required />
       <input type="email" name="email" placeholder="Your Email" required />
       <textarea name="message" rows="5" placeholder="Your Message"></textarea>
@@ -133,15 +133,10 @@
     </div>
 
     <div class="social-icons">
-       <div class="social-icons">
-      <a href="https://facebook.com" target="_blank"><img src="assets/facebookicon.png" alt="Facebook" style="width:24px; height:24px;" />
-</a></a>
-      <a href="https://instagram.com" target="_blank"><img src="assets/instagramicon.png" alt="Facebook" style="width:24px; height:24px;" />
-</a></a>
-      <a href="https://linkedin.com" target="_blank"><img src="assets/linkedinicon.png" alt="Facebook" style="width:24px; height:24px;" />
-</a></a>
-<a href="https://youtube.com" target="_blank"><img src="assets/youtubeicon.png" alt="Facebook" style="width:24px; height:24px;" />
-</a></a>
+      <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="assets/facebookicon.png" alt="Facebook" style="width:24px; height:24px;" /></a>
+      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="assets/instagramicon.png" alt="Instagram" style="width:24px; height:24px;" /></a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"><img src="assets/linkedinicon.png" alt="LinkedIn" style="width:24px; height:24px;" /></a>
+      <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><img src="assets/youtubeicon.png" alt="YouTube" style="width:24px; height:24px;" /></a>
     </div>
 
   </footer>
@@ -150,7 +145,7 @@
     // Simple JS to alert form submission
     document.getElementById('contactForm').addEventListener('submit', function(e) {
       e.preventDefault();
-      alert('Thank you for contacting Limelight Sign & Graphics! We'll be in touch soon.');
+      alert('Thank you for contacting Limelight Sign & Graphics! We\'ll be in touch soon.');
     });
   </script>
 
@@ -173,9 +168,10 @@
     // Replace login with logout if logged in
     document.addEventListener('DOMContentLoaded', function () {
       const isLoggedIn = localStorage.getItem('loggedIn') === 'true';
-      const loginDiv = document.querySelector('.login');
+      const loginButton = document.querySelector('.login-button');
       if (isLoggedIn) {
-        loginDiv.innerHTML = '<a href="#" onclick="logout()">Logout</a>';
+        loginButton.textContent = 'Logout';
+        loginButton.onclick = logout;
       }
     });
 
@@ -209,38 +205,11 @@
       threshold: 0.3
     });
 
-    document.querySelectorAll('.service-item').forEach(item => {
+    document.querySelectorAll('.service-box').forEach(item => {
       item.classList.add('hidden');
       observer.observe(item);
     });
   </script>
-<!-- ChatGPT Chat Widget -->
-
-
-<script>
-  const input = document.getElementById("user-input");
-  const messages = document.getElementById("messages");
-
-  input.addEventListener("keypress", function (e) {
-    if (e.key === "Enter" && input.value.trim() !== "") {
-      const text = input.value;
-      input.value = "";
-      messages.innerHTML += `<div><strong>You:</strong> ${text}</div>`;
-
-      fetch("/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text })
-      })
-      .then(res => res.json())
-      .then(data => {
-        messages.innerHTML += `<div><strong>Bot:</strong> ${data.reply}</div>`;
-      });
-    }
-  });
-</script>
-
-
 <!-- Enhanced Floating Chat Widget -->
 <div id="chat-toggle" onclick="toggleChat()" style="display:none;">💬</div>
 
@@ -259,33 +228,7 @@
   <input type="text" id="chat-input" placeholder="Type your message..." />
 </div>
 
-<script>
-  function toggleChat() {
-    document.getElementById("chat-widget").classList.toggle("hidden");
-  }
-
-  const input = document.getElementById("chat-input");
-  const body = document.getElementById("chat-body");
-
-  if (input) {
-    input.addEventListener("keypress", function (e) {
-      if (e.key === "Enter" && input.value.trim() !== "") {
-        const msg = input.value.trim();
-        input.value = "";
-
-        const userMsg = document.createElement("div");
-        userMsg.className = "chat-message user";
-        userMsg.innerHTML = `<div>${msg}</div>`;
-        body.appendChild(userMsg);
-
-        const botReply = document.createElement("div");
-        botReply.className = "chat-message bot";
-        botReply.innerHTML = `<img src='assets/mascot.png' class='chat-avatar' /><div>Thanks for reaching out! We'll respond shortly.</div>`;
-        setTimeout(() => body.appendChild(botReply), 500);
-      }
-    });
-  }
-</script>
+<!-- Enhanced Floating Chat Widget (handled by the main chat script below) -->
 
 
 
@@ -335,7 +278,55 @@
   });
 </script>
 
-  <script src="js/main.js"></script>
+<script>
+  function showLoginModal() {
+    document.getElementById('login-modal').style.display = 'block';
+  }
+
+  function closeLoginModal() {
+    document.getElementById('login-modal').style.display = 'none';
+  }
+
+  // Close modal when clicking outside
+  window.onclick = function(event) {
+    const modal = document.getElementById('login-modal');
+    if (event.target == modal) {
+      modal.style.display = 'none';
+    }
+  }
+
+  // Handle login form submit
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const username = document.getElementById('modal-username').value;
+    const password = document.getElementById('modal-password').value;
+
+    // Simple check
+    if (username === 'admin' && password === '1234') {
+      localStorage.setItem('loggedIn', 'true');
+      localStorage.setItem('username', username);
+      closeLoginModal();
+      // For now, reload to update UI; later redirect to portal
+      window.location.reload();
+    } else {
+      alert('Invalid credentials. Try admin / 1234');
+    }
+  });
+</script>
+
+<!-- Login Modal -->
+<div id="login-modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeLoginModal()">&times;</span>
+    <h2>Customer Login</h2>
+    <form id="loginForm">
+      <input type="text" id="modal-username" placeholder="Username" required />
+      <input type="password" id="modal-password" placeholder="Password" required />
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</div>
+
 </body>
 
 </html>
